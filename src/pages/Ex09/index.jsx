@@ -4,6 +4,8 @@ import { useForm } from "react-hook-form";
 import { useState } from "react";
 import { Button } from "../../components/Button";
 
+import { registerUser } from "../../services/authService";
+
 export default function Ex09() {
   const {
     register,
@@ -12,17 +14,48 @@ export default function Ex09() {
     watch,
     setValue,
     formState: { errors },
-  } = useForm();
+  } = useForm({
+    defaultValues: { name: "", email: "", password: "", telephone: "" },
+  });
 
-  const [data, setData] = useState();
+  const [status, setStatus] = useState();
 
-  function onSubmit() {
-    setData(watch());
-    reset({ name: "", email: "", telephone: "" });
+  async function onSubmit() {
+    try {
+      await registerUser({
+        email,
+        name,
+        telephone,
+        password,
+      });
+      setStatus({ success: true, message: "Usuário registrado com sucesso!" });
+      reset();
+      await fetchUsers();
+    } catch (e) {
+      if (e.code === "auth/email-already-in-use") {
+        setStatus({ success: false, message: "Email já está em uso" });
+        return;
+      } else if (e.code === "auth/weak-password") {
+        setStatus({
+          success: false,
+          message: "Senha deve ter ao menos 6 caracteres",
+        });
+        return;
+      } else if (e.code === "auth/invalid-email") {
+        setStatus({ success: false, message: "Email inválido" });
+        return;
+      } else {
+        setStatus({
+          success: false,
+          message: e.message || "Erro ao registrar usuário",
+        });
+      }
+    }
   }
 
   const name = watch("name", "");
   const email = watch("email", "");
+  const password = watch("password", "");
   const telephone = watch("telephone", "");
 
   const propsName = {
@@ -43,6 +76,21 @@ export default function Ex09() {
       pattern: {
         value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
         message: "Digite um email válido",
+      },
+    }),
+  };
+
+  const propsPassword = {
+    value: password,
+    placeholder: "Sua senha",
+    title: "Digite sua senha",
+    type: "password",
+    onChange: (e) => setValue("password", e.target.value),
+    ...register("password", {
+      required: "Senha é obrigatória",
+      minLength: {
+        value: 6,
+        message: "Senha deve ter pelo menos 6 caracteres",
       },
     }),
   };
@@ -69,16 +117,17 @@ export default function Ex09() {
           onSubmit={handleSubmit(onSubmit)}
           propsName={propsName}
           propsEmail={propsEmail}
+          propsPassword={propsPassword}
           propsTelephone={propsTelephone}
           errors={errors}
         />
 
-        {data && (
-          <div className="result">
-            <h3>Dados Enviados</h3>
-
-            <pre>{JSON.stringify(data, null, 2)}</pre>
-            <Button title="Ok" onClick={() => setData(null)} />
+        {status && (
+          <div className={`result`}>
+            <p className={status.success ? "success" : "error"}>
+              {status.message}
+            </p>
+            <Button title="Ok" onClick={() => setStatus(null)} />
           </div>
         )}
       </Container>

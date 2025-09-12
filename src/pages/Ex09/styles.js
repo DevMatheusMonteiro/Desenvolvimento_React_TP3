@@ -15,18 +15,17 @@ export const Container = styled.div`
     border-radius: 8px;
     width: 100%;
     max-width: 300px;
-    h3 {
-      text-align: center;
-      margin-bottom: 1rem;
+
+    p {
+      font-weight: bold;
     }
 
-    pre {
-      background: ${({ theme }) => theme.colors.background};
-      color: ${({ theme }) => theme.colors.primary};
-      padding: 1rem;
-      border-radius: 8px;
-      font-size: 1.4rem;
-      overflow: auto;
+    p.success {
+      color: ${({ theme }) => theme.colors.secondary};
+    }
+
+    p.error {
+      color: ${({ theme }) => theme.colors.tomato};
     }
 
     .button-component {

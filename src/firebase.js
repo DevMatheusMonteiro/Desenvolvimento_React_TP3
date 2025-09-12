@@ -1,14 +1,15 @@
 import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
+import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAYBIK9jFU9KIRDxLIjfwic2DnY6zvF_Ww",
-  authDomain: "testeperformance3-439e1.firebaseapp.com",
-  projectId: "testeperformance3-439e1",
-  storageBucket: "testeperformance3-439e1.firebasestorage.app",
-  messagingSenderId: "124850003462",
-  appId: "1:124850003462:web:f5d06acd932f8e6d69ad87",
-  measurementId: "G-4CBKSN3N8Q",
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
 };
 
 const app = initializeApp(firebaseConfig);
+export const db = getFirestore(app);

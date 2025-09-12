@@ -13,7 +13,8 @@ export const Container = styled.form`
     text-align: center;
   }
   .form-group {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     justify-content: space-between;
     gap: 1.6rem;
   }

@@ -5,6 +5,7 @@ import { Button } from "../Button";
 export function RegisterForm({
   propsName,
   propsEmail,
+  propsPassword,
   propsTelephone,
   onSubmit,
   errors = {},
@@ -21,6 +22,14 @@ export function RegisterForm({
           <div>
             <Input label="Email" id="email" {...propsEmail} />
             {errors.email && <p className="error">{errors.email.message}</p>}
+          </div>
+        )}
+        {propsPassword && (
+          <div>
+            <Input label="Senha" id="password" {...propsPassword} />
+            {errors.password && (
+              <p className="error">{errors.password.message}</p>
+            )}
           </div>
         )}
         <div>
