@@ -1,4 +1,12 @@
-import { setDoc, doc, getDoc, getDocs, collection } from "firebase/firestore";
+import {
+  setDoc,
+  doc,
+  getDoc,
+  getDocs,
+  collection,
+  deleteDoc,
+  updateDoc,
+} from "firebase/firestore";
 import { db } from "../firebase";
 
 export async function createUser({ id, name, email, telephone }) {
@@ -18,13 +26,29 @@ export async function createUser({ id, name, email, telephone }) {
 }
 
 export async function getUser(id) {
-  // Função para buscar dados do usuário no Firestore (a ser implementada)
+  const docRef = doc(db, "users", id);
+  const docSnap = await getDoc(docRef);
+  if (docSnap.exists()) return { id: docSnap.id, ...docSnap.data() };
 }
-export async function updateUser(id, data) {
-  // Função para atualizar dados do usuário no Firestore (a ser implementada)
+
+export async function updateUser({ id, name, telephone }) {
+  try {
+    const docRef = doc(db, "users", id);
+    await updateDoc(docRef, { name, telephone });
+    return docRef.id;
+  } catch (e) {
+    console.error("Erro ao atualizar usuário:", e);
+    throw e;
+  }
 }
 export async function deleteUser(id) {
-  // Função para deletar usuário no Firestore (a ser implementada)
+  try {
+    await deleteDoc(doc(db, "users", id));
+    return id;
+  } catch (e) {
+    console.error("Erro ao deletar usuário:", e);
+    throw e;
+  }
 }
 
 export async function listUsers() {
